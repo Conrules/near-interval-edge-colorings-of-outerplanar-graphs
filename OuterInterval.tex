@@ -1,0 +1,326 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl,tabularx,multirow}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\definecolor{peach}{RGB}{251,235,225}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sn}[1]{\textbf{#1}}
+\newcommand{\figline}{\par\smallskip}
+\setlist{leftmargin=2em,itemsep=3pt,parsep=1pt,topsep=4pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\edge}{\operatorname{e}}
+\newcommand{\bin}{\{0,1\}}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\ord}[1]{\lvert V(#1)\rvert}
+\newcommand{\size}[1]{\lvert E(#1)\rvert}
+\newcommand{\JT}[2]{\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch#1}{Chapter~#1}, #2.}
+\tikzset{vtx/.style={circle,fill=navy,inner sep=2.05pt},hot/.style={circle,fill=ember,inner sep=2.25pt},cold/.style={circle,fill=teal,inner sep=2.25pt},edge/.style={line width=.85pt,draw=navy},col/.style={line width=1.05pt,draw=teal},imp/.style={line width=1.05pt,draw=ember},lab/.style={font=\small\sffamily,text=navy},group/.style={rounded corners=2.4pt,draw=teal,fill=water,inner sep=4pt},txt/.style={font=\small\sffamily\bfseries,text=teal}}
+\newcommand{\word}[1]{\ensuremath{\mathsf{#1}}}
+\newcommand{\tok}[3]{\ensuremath{\mathsf{#1}\langle #2\rangle\mathsf{#3}}}
+\newcommand{\Tt}{\textcolor{teal}{\bfseries\sffamily T}}
+\newcommand{\SsS}{\textcolor{teal}{\bfseries\sffamily S}}
+\newcommand{\Rr}{\textcolor{teal}{\bfseries\sffamily R}}
+\newcommand{\bg}[1]{\textcolor{teal}{\sffamily\bfseries #1}}
+
+\begin{document}
+
+\paperheading{Near-Interval Edge Colorings of Outerplanar Graphs}{Near-Interval Edge Colorings of Outerplanar Graphs}
+
+\paperabstract{A proper edge coloring of a graph with integers is a near-interval coloring if at each vertex at most one integer between its smallest and largest incident colors is missing. Casselgren, Ma{\l}afiejski, Pastuszak and Petrosyan conjectured that every outerplanar graph admits a near-interval coloring. We prove this conjecture. Moreover, given any edge, we can require the incident colors at each of its ends to form an interval. Our proof gives a linear-time algorithm when the blocks and the cyclic orders of their faces are given.}{outerplanar graph, interval edge coloring, deficiency}
+
+\section{Introduction}
+Let $S(v)$ be the set of colors used at a vertex $v$ in a proper edge coloring of a finite simple graph. For each vertex of positive degree, put
+\[
+             h(v)=\max S(v)-\min S(v)+1-d(v).
+\]
+Thus $h(v)$ counts missing integers. At isolated vertices take $h(v)=0$. A coloring is \emph{interval at $v$} if $h(v)=0$. It is a \emph{near-interval coloring} if $h(v)\le1$ throughout the graph. We allow arbitrary integer colors. Replacing them by their ranks in increasing order preserves properness and cannot increase $h(v)$, since the difference between any two colors cannot increase.
+
+Casselgren, Ma{\l}afiejski, Pastuszak and Petrosyan \cite[p.~26]{C} conjectured that all outerplanar graphs have near-interval colorings. They proved the conjecture for maximum degree at most six. In the terminology of Casselgren and Petrosyan~\cite{CP}, $h(v)$ is the local deficiency at $v$. In this paper, we prove the following stronger result.
+
+\begin{theorem}\label{main}
+Every outerplanar graph has a near-interval coloring. Given any edge $xy$, the coloring may be chosen interval at both $x$ and $y$.
+\end{theorem}
+
+The bound one is sharp. On an odd cycle, an interval coloring would give opposite parities to consecutive edge colors, which is impossible.
+
+Our proof starts with the block containing the prescribed edge. We first color a boundary edge of a dissected polygon and prescribe the order of the other colors at its two ends. The main observation is that two edges meeting at a vertex may receive colors $t$ and $t+2$ even when one of the two pieces already has a gap there. Indeed, in the other piece we may use $t+1$ immediately after $t+2$ and then continue with $t+3,t+4,\ldots$. This fills the gap between the two pieces without repeating a color. We use this observation to extend the coloring across a face of any length.
+
+\section{The Colors at the Ends of a Base Edge}\label{sec:words}
+
+A \emph{piece} is either a polygon dissected by noncrossing diagonals with an ordered boundary edge as its \emph{base}, or a single edge taken as its base. We call the ends of the base the \emph{terminals}. At a terminal, read the colors of the other incident edges in order, starting at the base and turning through the interior of the piece. Subtract the base color from each entry. We use the following four letters to describe the resulting word of length $k$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{c p{79mm} l}
+\toprule
+Letter & Permitted word of length $k$ & First step and new letter\\
+\midrule
+\word{A}& Start at $0$. Use increments $1$ except for at most one increment $2$. & $+1\to\word{A}$ or $+2\to\word{B}$\\
+\word{B}& $1,2,\ldots,k$ & $+1\to\word{B}$\\
+\word{C}& $-1,1,2,\ldots,k-1$, with $k\ge1$ & $-1\to\word{D}$\\
+\word{D}& $2,3,\ldots,k+1$ & $+2\to\word{B}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The empty word is allowed for \word{A,B,D}. A lower-case letter negates the entire word. After the first step, the new letter describes the remaining word measured from the \emph{new} color. For example, after taking $-1$ in \word{C}, the next allowed values $1,2,\ldots$ become $2,3,\ldots$ in the new coordinates.
+
+Suppose now that two pieces meet only at a common terminal $v$ and their base colors are $i<j$. The following pairs of letters, written in order of increasing base color, ensure properness and $h(v)\le1$.
+\begin{equation}\label{joins}
+ \begin{array}{c|c}
+ j-i & \text{permitted pairs}\\ \hline
+ 1 & \word{aB},\ \word{bA}\\
+ 2 & \word{bB},\ \word{aC},\ \word{cA}
+ \end{array}
+\end{equation}
+For difference one, both words grow outwards, with only one allowed omission between them. For difference two, \word{bB} leaves the middle color empty. The other pairs fill it exactly once, since the \word{C} or \word{c} word is nonempty. The other side may have one omission. No colors coincide.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1cm]
+\foreach \i in {-4,...,5}{\node[lab] at (\i,-.43){$\i$};}
+\foreach \i in {-4,-3,-1,0}{\node[cold] at (\i,0){};}
+\foreach \i in {1,2,3,4,5}{\node[hot] at (\i,0){};}
+\draw[muted,dashed] (-2,0) circle (.102);
+\draw[col,-{Latex}] (0,.15) to[bend right=22] (-1,.15) to[bend right=17] (-3,.15) to[bend right=22] (-4,.15);
+\draw[imp,-{Latex}] (2,.15) to[bend right=22] (1,.15) to[bend left=39] (3,.15) to[bend left=20] (4,.15) to[bend left=20] (5,.15);
+\node[txt] at (-2.3,.96){\word{a} from 0};
+\node[txt,text=ember] at (3,.96){\word{C} from 2};
+\end{tikzpicture}
+\caption{A join of type \word{aC}. The orange word fills $1$ before passing over its own base color $2$. The unfilled position at $-2$ is the only gap.}
+\end{figure}
+
+\section{Coloring a Dissected Polygon}
+
+A piece \emph{supports} an ordered pair of letters if, for any base color, it has a proper coloring giving those prescriptions at its two terminals and at most one gap at every other vertex. Each letter also guarantees at most one gap at its own terminal. A \emph{type} is a list of supported pairs. In the two lists below, include reversals and simultaneous changes of case. These operations correspond to reversing the order of the terminals and reflecting all colors about the base color.
+\begin{equation}\label{types}
+\begin{aligned}
+ P&:\quad \word{AA},\ \word{AB},\ \word{BC},\ \word{BD},\ \word{Aa},\ \word{Ab},\ \word{Bb},\ \word{Cd},\\
+ Q&:\quad \word{AA},\ \word{AB},\ \word{BB},\ \word{BD},\ \word{Ab},\ \word{Ad},\ \word{Bb},\ \word{Bd}.
+\end{aligned}
+\end{equation}
+\begin{lemma}\label{disk}
+A single edge has type $Q$. A dissected polygon has type $P$ if the face incident with its base has odd length, and type $Q$ if that face has even length.
+\end{lemma}
+
+\begin{proof}
+We use induction on the number of edges of the piece. A single edge admits empty words for all letters occurring in $Q$. For a polygon we may take the base color to be zero, since adding a constant to all colors leaves the words unchanged. List the other sides of the face incident with the base as a path from one terminal to the other. Each side is itself the base of a smaller piece of type $P$ or $Q$. Adjacent such pieces share just the intermediate vertex. This follows by cutting the polygon along the sides of the face.
+
+Write $\tok{X}{i}{Y}$ to mean that the side receives color $i$ and its piece is colored with the pair $\word{XY}$ in path order. It suffices to check that each piece supports its pair, that each intermediate vertex satisfies~\eqref{joins} and that the first color and the remaining word at either terminal agree with the last column of the table in \textbf{Section~\ref{sec:words}}. Indeed, all other vertices belong to just one smaller piece. Reversing the path reverses the order of the sides and interchanges the two letters on each side. Negating all colors changes the case of every letter. Hence it suffices to consider the representatives in~\eqref{types}.
+
+Suppose first that the path has two sides. The face is a triangle, so we need the pairs in $P$. The following table gives a choice for every pair of types in path order, where $*$ denotes either type.
+\begin{center}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{ccl@{\qquad}ccl}
+\toprule
+Pair & Types & Two sides & Pair & Types & Two sides\\
+\midrule
+\word{AA}&$**$&$\tok{A}{1}{b}\;\tok{A}{2}{B}$ &\word{Aa}&$**$&$\tok{A}{1}{B}\;\tok{b}{-1}{a}$\\
+\word{AB}&$**$&$\tok{B}{2}{A}\;\tok{b}{1}{B}$ &\word{Ab}&$*P$&$\tok{A}{1}{A}\;\tok{c}{-1}{b}$\\
+\word{BC}&$*P$&$\tok{B}{1}{A}\;\tok{c}{-1}{D}$ & & $*Q$&$\tok{A}{1}{B}\;\tok{b}{-1}{b}$\\
+&$PQ$&$\tok{B}{1}{C}\;\tok{a}{-1}{D}$ &\word{Bb}&$*P$&$\tok{B}{1}{A}\;\tok{c}{-1}{b}$\\
+&$QQ$&$\tok{B}{1}{B}\;\tok{b}{-1}{D}$ & & $PQ$&$\tok{B}{1}{C}\;\tok{a}{-1}{b}$\\
+\word{BD}&$**$&$\tok{B}{1}{b}\;\tok{A}{2}{B}$ & & $QQ$&$\tok{B}{1}{B}\;\tok{b}{-1}{b}$\\
+& & &\word{Cd}&$**$&$\tok{D}{-1}{B}\;\tok{a}{-2}{b}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, to obtain \word{BC} with types $PQ$, the row requests \word{BC} in $P$ and \word{aD} in $Q$. At the shared vertex the smaller color $-1$ has letter \word{a} and the larger color $1$ has letter \word{C}, giving a legal join. At the ends, the steps $1\to\word{B}$ and $-1\to\word{D}$ give the desired \word{B} and \word{C}. In particular, the nonempty word \word{C} supplies the color $0$ at the intermediate vertex. The unrestricted pairs in the table belong to both $P$ and $Q$, and the restricted pairs belong to their indicated types. Reading the two inner letters in increasing order of the side colors gives exactly the allowed pairs in~\eqref{joins}.
+
+We next give a rule that applies to every path of three sides, regardless of the types of their pieces. We can replace a single side of type $Q$ by these three sides while preserving the prescribed colors and words at both terminals. To see this, let $\word{XY}$ be a representative of $Q$ in~\eqref{types} and let the side to be replaced have color $0$. Use
+\begin{equation}\label{three}
+\begin{array}{ll}
+ \tok{X}{0}{A}\quad\tok{b}{-1}{a}\quad\tok{B}{0}{Y} & (Y\in\{\word{A},\word{b},\word{D}\}),\\[3pt]
+ \tok{X}{0}{b}\quad\tok{A}{1}{A}\quad\tok{b}{0}{Y} & (Y\in\{\word{B},\word{d}\}).
+\end{array}
+\end{equation}
+Here $X$ is either \word{A} or \word{B}. All pairs used on individual sides occur in both types. In increasing order of the colors, the two joins in the first row are \word{bA} and \word{aB}, and both joins in the second row are \word{bA}. The first and last sides have the same color as the side being replaced and the required letters at the two terminals. For any other prescribed color, translate all three colors by that amount.
+
+Suppose that the path has three sides. The face has length four, so we need the pairs in $Q$. For \word{AA}, \word{AB} and \word{BB}, apply~\eqref{three} with all colors increased by one. At each terminal the first color is $1$, after which either \word{A} or \word{B} continues with the same letter. For the remaining pairs, take $X\in\{\word{A},\word{B}\}$ and use the following choices.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{ccl}
+\toprule
+Pair & Types & Three sides in path order\\
+\midrule
+\word{BD}&$***$&$\tok{B}{1}{b}\quad\tok{B}{3}{A}\quad\tok{b}{2}{B}$\\
+\word{Xb}&$***$&$\tok{X}{1}{A}\quad\tok{b}{0}{B}\quad\tok{a}{-1}{b}$\\
+\word{Xd}&$**P$&$\tok{X}{1}{A}\quad\tok{b}{0}{A}\quad\tok{c}{-2}{b}$\\
+&$**Q$&$\tok{X}{1}{A}\quad\tok{b}{0}{B}\quad\tok{b}{-2}{b}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two joins are respectively $(\word{bB},\word{bA})$, $(\word{bA},\word{aB})$, $(\word{bA},\word{cA})$ and $(\word{bA},\word{bB})$. Only the final pair on the last two rows depends on the type. At the second terminal, a first color of $2$ followed by \word{B} gives \word{D}, and a first color of $-2$ followed by \word{b} gives \word{d}.
+
+Finally, if the path has at least four sides, replace any three consecutive sides by one side of type $Q$. This shortens the path by two and preserves its parity. Repeat until two or three sides remain. Apply the corresponding construction and then expand the replacements in reverse order by~\eqref{three}. The colors and letters at the ends of each replaced side are preserved, so every previous join remains valid.
+\end{proof}
+
+\clearpage
+\section{The Proof of the Main Theorem}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{main}}]
+Every $2$-connected block of an outerplane graph is a dissected polygon. Indeed, its outer facial walk is a cycle by $2$-connectivity, and that cycle contains every vertex. Treat a bridge as a single-edge block.
+
+By \textbf{Lemma~\ref{disk}}, both types of pieces support \word{Bb} and \word{BA}. First consider the block containing a prescribed edge $xy$. If $xy$ is a boundary edge, take it as the base and use the pair \word{Bb}, available in both types. With base color zero the palettes at the two ends are intervals extending in opposite directions. The same construction works for a bridge.
+
+If $xy$ is a chord, split the polygon along it. Order the base as $xy$ on one side and $yx$ on the other. Use \word{Bb} and color zero on both copies. Upon identification the two pieces agree on their only common edge. At each of $x$ and $y$ the positive and negative consecutive words meet at zero and have no other common color. Both resulting palettes are intervals.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.88]
+\coordinate (x) at (-2.9,0);\coordinate (y) at (2.9,0);
+\draw[edge,fill=water] (x)--(-1.7,1.3)--(.4,1.7)--(1.8,1.3)--(y)--cycle;
+\draw[edge,fill=peach] (x)--(-1.2,-1.4)--(1.3,-1.4)--(y)--cycle;
+\draw[edge] (x)--(.4,1.7)--(y) (y)--(-1.2,-1.4);
+\draw[navy,very thick] (x)--(y);
+\foreach \p in {(x),(y),(-1.7,1.3),(.4,1.7),(1.8,1.3),(-1.2,-1.4),(1.3,-1.4)}\node[vtx] at \p {};
+\node[lab,left] at (x) {$x$};\node[lab,right] at (y) {$y$};
+\node[lab,fill=white,inner sep=2pt] at (0,0){$0$};
+\node[txt] at (-3.35,1.04){\word{B} \ $1,2$};
+\node[txt] at (3.54,1.04){\word{b} \ $-1,-2$};
+\node[txt,text=ember] at (-3.35,-1.04){\word{b} \ $-1$};
+\node[txt,text=ember] at (3.54,-1.04){\word{B} \ $1,2$};
+\end{tikzpicture}
+\caption{The two copies of the chord have opposite orders. The resulting palettes at $x$ and $y$ are $[-1,2]$ and $[-2,2]$.}
+\end{figure}
+
+Root the block-cut tree of the component at this block. Attach each successive block at its unique already colored vertex $v$. Choose a boundary edge starting at $v$ and use \word{BA}. If the current largest color at $v$ is $M$, give the new base color $M+1$. At $v$ the new colors are consecutive starting there, so $h(v)$ is unchanged. At all other previously colored vertices nothing changes.
+
+In any other nontrivial component start with an arbitrary edge. Isolated vertices require no coloring. Finally rank the colors as in Section~1.
+\end{proof}
+
+Given a decomposition into blocks and ordered faces, the construction uses linear time. Each reduction of a long path uses three sides and shortens it by two. Expansion uses constant time per row. Offsets have magnitude at most three, and shifts at cut vertices add at most the sizes of the successive blocks plus one per block. All colors thus lie in an interval of length $O(|E|+1)$, so ranks can be obtained by counting.
+
+\clearpage
+\subsection{An example and finite checks}
+An explicit coloring illustrates how the rule for a cut vertex behaves when several blocks meet there. The polygon on the left has triangular and quadrilateral faces. The vertex labeled $9$ is also in three further triangles and one bridge. Numbers on edges are colors and circled numbers are vertex labels.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.97,
+point/.style={circle,inner sep=0pt,minimum size=5.8mm,fill=navy,font=\scriptsize\sffamily\bfseries,text=white},
+num/.style={midway,fill=white,inner sep=1.8pt,text=teal,font=\small\bfseries\sffamily}]
+\foreach \k/\x/\y in {0/-1.8/2,1/-3.45/1.65,2/-4.3/.4,3/-4/-1.15,4/-2.5/-2.1,5/-.9/-2.25,6/.55/-1.4,7/2/-1.85,8/2.85/-.8,9/1.95/.65,10/1.55/2.64,11/3.10/2.52,12/4.25/1.85,13/4.72/.75,14/4.45/-.25,15/4.1/-1.52,16/-.05/2.5}{\coordinate (p\k) at (\x,\y);}
+\foreach \u/\v/\c in {0/1/9,0/2/7,0/3/6,0/6/5,0/9/4,1/2/8,2/3/5,3/4/9,3/5/8,3/6/7,4/5/7,5/6/6,6/7/2,6/9/3,7/8/1,8/9/2,9/10/6,9/11/5,9/12/8,9/13/7,9/14/10,9/15/9,9/16/11,10/11/7,12/13/9,14/15/11}{
+\draw[edge] (p\u)--(p\v) node[num]{\c};}
+\foreach \i in {0,...,16}{\node[point] at (p\i){\i};}
+\node[point,fill=teal] at (p3){3};
+\node[point,fill=ember] at (p9){9};
+\end{tikzpicture}
+\caption{The prescribed vertex $3$ sees $[5,9]$. At $9$, the colors $2,3,4$ extend to $[2,11]$. Vertex $0$ sees $4,5,6,7,9$, with only $8$ missing.}
+\end{figure}
+
+The accompanying program \texttt{outer\_interval.py} uses the cyclic vertex order in each block and accepts a prescribed vertex or edge. In \texttt{verify.py}, the rules for two sides, three sides and the replacement in~\eqref{three} are denoted by \Tt, \SsS\ and \Rr, respectively. There are $26$ signed ordered pairs in each of $P$ and $Q$. For paths of length two, this gives $26\cdot4=104$ choices of the pair and the types of the two pieces. For paths of length three and for the replacement in~\eqref{three}, there are $26\cdot8=208$ choices each. In each case the three conditions in the proof of \textbf{Lemma~\ref{disk}} suffice to check the construction.
+
+We also tested the coloring algorithm on all $129{,}282$ rooted polygon dissections with two through eleven vertices, counting a single edge, and tested each supported pair through eight vertices. The tests on $28{,}507$ noncrossing edge sets on one to seven cyclically ordered vertices included graphs with cut vertices and $41{,}308$ choices of a prescribed edge.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{C} C.~J. Casselgren, M. Ma{\l}afiejski, K. Pastuszak and P.~A. Petrosyan, Near-interval edge colorings of graphs, \emph{Discrete Applied Mathematics} \textbf{372} (2025), 23--36. \Doi{10.1016/j.dam.2025.03.011}{Journal version}. See the conjecture preceding Theorem~3.5.
+\bibitem{CP} C.~J. Casselgren and P.~A. Petrosyan, Local measures of interval edge-uncolorability, \href{https://arxiv.org/abs/2609.15873}{arXiv:2609.15873} (2026).
+\end{thebibliography}
+\end{document}
